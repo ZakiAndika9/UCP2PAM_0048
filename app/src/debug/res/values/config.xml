@@ -1,0 +1,4 @@
+<resources>
+    <!-- Android emulator accesses host computer through 10.0.2.2. Match backend PORT. -->
+    <string name="api_base_url" translatable="false">http://10.0.2.2:3000/api/v1/</string>
+</resources>
