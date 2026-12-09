@@ -1,18 +1,10 @@
 const { db } = require('../models');
 
-const catalogFields = payload => ({
-  nama: payload.nama,
-  jenis: payload.jenis,
-  tanggal_lahir: payload.tanggal_lahir ?? null,
-  harga: payload.harga,
-  status: payload.status ?? 'tersedia',
-});
-
 class HewanService {
   static async create(payload) {
     const t = await db.sequelize.transaction();
     try {
-      const hewan = await db.Hewan.create(catalogFields(payload), { transaction: t });
+      const hewan = await db.Hewan.create(payload, { transaction: t });
       
       await t.commit();
       return hewan;
@@ -30,11 +22,7 @@ class HewanService {
 
   static async getById(id, transaction = null) {
     const hewan = await db.Hewan.findByPk(id, { transaction });
-    if (!hewan) {
-      const error = new Error('Hewan tidak ditemukan');
-      error.statusCode = 404;
-      throw error;
-    }
+    if (!hewan) throw new Error('Hewan tidak ditemukan');
     return hewan;
   }
 
@@ -43,7 +31,7 @@ class HewanService {
     try {
       const hewan = await this.getById(id, t); 
       
-      const updatedHewan = await hewan.update(catalogFields(payload), { transaction: t });
+      const updatedHewan = await hewan.update(payload, { transaction: t });
       
       await t.commit();
       return updatedHewan;
