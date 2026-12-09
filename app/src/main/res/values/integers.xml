@@ -1,0 +1,3 @@
+<resources>
+    <integer name="currency_fraction_digits">0</integer>
+</resources>
